@@ -31,6 +31,7 @@ mkstub() {
     -o "$STUBS/$1" "$STUBS/empty.o"
 }
 mkstub libSystem.B.dylib /usr/lib/libSystem.B.dylib
+mkstub libsqlite3.dylib /usr/lib/libsqlite3.dylib
 mkstub libobjc.A.dylib /usr/lib/libobjc.A.dylib
 mkstub libsubstrate.dylib /usr/lib/libsubstrate.dylib
 mkstub libellekit.dylib /usr/lib/libellekit.dylib
@@ -42,7 +43,7 @@ mkstub CoreFoundation /System/Library/Frameworks/CoreFoundation.framework/CoreFo
 "$LD" -flavor darwin -arch arm64e -platform_version ios 27.0 27.0 -execute \
   -no_adhoc_codesign -undefined dynamic_lookup -e _main \
   -o "$BUILD/otadisablerctl" "$BUILD/ctl.o" \
-  "$STUBS/libSystem.B.dylib" "$STUBS/CoreFoundation"
+  "$STUBS/libSystem.B.dylib" "$STUBS/CoreFoundation" "$STUBS/libsqlite3.dylib"
 python tools/sign.py "$BUILD/otadisablerctl" src/entitlements.plist
 
 # ---------------------------------------------------------------- guard tweak
