@@ -93,6 +93,50 @@ dpkg -r com.otadisabler.ios27                     # 卸载并恢复更新
 - iDroid 这台机器上，系统自带的平台二进制（SpringBoard、设置等）不吃 `DYLD_INSERT_LIBRARIES`，ellekit 的 tweak 注入不进去。所以屏蔽和去角标全靠 `otadisablerctl`，`OTADisabler.dylib` 在 iDroid 上其实不会被加载。在能正常注入的 roothide 设备上，它会在 SpringBoard 和设置加载时把配置重新写一遍，只读写 CFPreferences，不 hook 任何方法，不会把 SpringBoard 搞崩。
 - `uiopen` 来自 `uikittools`，roothide 的基础系统里都有。如果你的机器上没有，配置和缓存照样会处理，只是不会自动跳去软件更新页；手动打开一次「设置 → 通用 → 软件更新」，重扫完角标一样会清掉。
 
+## 附：清掉 iCloud 那条角标
+
+OTA 屏蔽好以后，设置图标上可能还剩一个 `1`。那是 Apple Account 的「Start Using iCloud」跟进项（`CoreFollowUp/items.db` 里 uuid 为 `com.apple.AAFollowUpIdentifier.StartUsing` 的记录），跟系统更新无关，模块不会去动它。正常设备上这条提醒会显示在设置首页，点进去选「Not Now」即可；但这台 iDroid 里 AppleAccountUI 的跟进扩展没有把它渲染成可点的行，设置里看不到，只能直接改数据库。
+
+下面的路径是真实根目录 `/private/var/...`。如果你在 roothide 的 vroot shell 里操作（`/var` 指向 jbroot），要加 `/rootfs` 前缀，比如 `/rootfs/private/var/mobile/Library/CoreFollowUp/items.db`。
+
+1. 先备份：
+
+   ```sh
+   cp -a /private/var/mobile/Library/CoreFollowUp/items.db /private/var/tmp/items.db.bak_ic
+   ```
+
+2. 结束 followupd，免得它把内存里的旧条目写回去：
+
+   ```sh
+   killall -9 followupd
+   ```
+
+3. 用 sqlite3 打开 `items.db`（可以在电脑上改好再传回去），删掉这条记录和它的关联行：
+
+   ```sql
+   DELETE FROM notifications WHERE item_id IN (SELECT id FROM items WHERE uuid = 'com.apple.AAFollowUpIdentifier.StartUsing');
+   DELETE FROM actions WHERE item_id IN (SELECT id FROM items WHERE uuid = 'com.apple.AAFollowUpIdentifier.StartUsing');
+   DELETE FROM items WHERE uuid = 'com.apple.AAFollowUpIdentifier.StartUsing';
+   ```
+
+4. 放回 `/private/var/mobile/Library/CoreFollowUp/items.db`，属主和权限保持 `501:501` / `644`：
+
+   ```sh
+   chown 501:501 /private/var/mobile/Library/CoreFollowUp/items.db
+   chmod 644 /private/var/mobile/Library/CoreFollowUp/items.db
+   ```
+
+5. 再杀一次 followupd，然后 respring：
+
+   ```sh
+   killall -9 followupd
+   sbreload        # 或 icli sb respring
+   ```
+
+6. 回到桌面，设置图标的角标就没了。
+
+两个坑：followupd 在替换数据库前后都要杀，特别是替换之后那次，不然它缓存里的老条目会继续给 SpringBoard 报数，只 respring 是没用的。另外这里只是删掉当前记录，拦不住系统以后重新生成；如果账号刷新后又冒出来，照上面再来一遍，或者在设置里把 iCloud 启用。
+
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。
