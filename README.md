@@ -73,17 +73,26 @@ bash tools/build.sh
 
 ### 通过 Irisin 添加源（推荐，能跟着更新）
 
-1. 打开 Irisin，切到 **Repositories（源）**，点 **Add Repository**，把下面的地址粘进去保存：
+这个包同时发布在两个 Irisin 越狱源里，**任选一个添加即可，不要两个都加**：
+
+| 源 | 地址 | 说明 |
+| --- | --- | --- |
+| 综合源 Irisin（推荐） | `https://h1ddenadm1n.github.io/Irisin/` | 一个源里同时收录 OTADisabler (iOS 27)、Filza 5.0.1-8 和 Filza-Crack |
+| 独立源 OTADisabler-iOS27 | `https://h1ddenadm1n.github.io/OTADisabler-iOS27/` | 只收录本包，版本更新通常先发到这里 |
+
+1. 打开 Irisin，切到 **Repositories（源）**，点 **Add Repository**，把上面任意一个地址粘进去保存：
 
    ```
-   https://h1ddenadm1n.github.io/OTADisabler-iOS27/
+   https://h1ddenadm1n.github.io/Irisin/
    ```
 
-2. 刷新源，在源里点 **OTADisabler (iOS 27)**，进 `All` 找到包，点 **INSTALL**，确认后到队列页点 **Execute**。
+   （只想要屏蔽更新、不加综合源的话，换成 `https://h1ddenadm1n.github.io/OTADisabler-iOS27/` 即可。）
+
+2. 刷新源，在源里点 **OTADisabler (iOS 27)**，进 `All` 找到包，点 **INSTALL**，确认后到队列页点 **Execute**。用综合源的话，同一个源里还能看到 **Filza File Manager (64-bit only)** 和 **Filza-Crack**。
 3. 装完会自动跳到软件更新页，iCloud 那条角标也会一起清掉。
-4. 以后这里发了新版本，Irisin 会直接提示升级，在队列里执行一次就行。
+4. 以后源里发了新版本，Irisin 会直接提示升级，在队列里执行一次就行。两个源的源地址不同，Irisin 会把它们当成两个源；装了哪个源就等哪个源的更新，另一个源的更新提示忽略即可。
 
-这个源是用 GitHub Pages 托管的（`gh-pages` 分支），首页在 <https://h1ddenadm1n.github.io/OTADisabler-iOS27/>，里面也有复制源地址的按钮和直接下载 deb 的链接。
+两个源都是用 GitHub Pages 托管的（各自仓库的 `gh-pages` 分支）：综合源首页是 <https://h1ddenadm1n.github.io/Irisin/>，独立源首页是 <https://h1ddenadm1n.github.io/OTADisabler-iOS27/>，里面都有复制源地址的按钮和直接下载 deb 的链接。
 
 ### 手动安装 deb
 
@@ -106,6 +115,8 @@ bash tools/publish_repo.sh
 
 `tools/mkrepo.py` 会从 `dist/OTADisabler_<版本>_iphoneos-arm64e.deb` 里读 control，生成 `Packages`、`Packages.gz`、`Packages.bz2`、`Release`（带 MD5/SHA1/SHA256/SHA512 校验）和首页 `index.html`；`tools/publish_repo.sh` 把生成的站点提交并推到 `gh-pages` 分支，GitHub Pages 会自己重新发布。仓库的 Pages 设置是 `gh-pages` 分支根目录，不需要再配别的东西。
 
+综合源 <https://h1ddenadm1n.github.io/Irisin/> 在另一个仓库（`H1DDENADM1N/Irisin`）维护，新版本要同步过去时，把同一个 deb 复制到那个仓库的 `packages/`（替换该包旧版本），再在那边跑 `bash tools/publish_repo.sh` 即可。
+
 ## iDroid 上的实测记录（2027-01-02，iOS 27.2.1）
 
 屏蔽前：软件更新页显示 `iOS 27.3.1`（Unable to Download）；`CoreFollowUp/items.db` 里有「Software Update Available」这一条和对应通知；桌面设置角标是 `2 new items`，一条是更新，一条是 iCloud 的跟进项。
@@ -117,6 +128,8 @@ bash tools/publish_repo.sh
 1.1.0 的验证：先把旧的 `items.db` 备份还原回去，杀 `followupd` 并 respring，桌面设置角标回到 `1 new item`。然后 `dpkg -i` 升级到 1.1.0，维护脚本跑完 `items.db` 里 items 清空，同目录生成 `items.db.otadisabler.bak`，设置角标变成空；软件更新页显示 `iOS is up to date` / `iOS 27.2.1`。单独执行 `/usr/libexec/otadisabler/otadisablerctl clear-icloud-badge` 也同样能把 `1` 清掉，状态输出 `iCloud follow-up badge : cleared`。
 
 越狱源也实测过：在 Irisin 里添加 `https://h1ddenadm1n.github.io/OTADisabler-iOS27/` 后源里出现 `OTADisabler (iOS 27)` 1.1.0；从源里把包 Remove 掉（`prerm` 正常恢复更新），再点 INSTALL → Confirm → 队列里 Execute，Irisin 下载并装回 1.1.0，`postinst` 正常执行，软件更新页回到 `iOS is up to date`，iCloud 角标也一起清掉了。设备现在停在「1.1.0 已安装、更新已屏蔽、角标已清空」的状态。
+
+综合源 <https://h1ddenadm1n.github.io/Irisin/> 也已收录本包：线上 `Packages` 中可见 `com.otadisabler.ios27` 1.1.0，首页显示共 3 个包，从该源下载的 deb 的 SHA-256 与本地构建产物一致。
 
 顺便说一句，旧版 0.5 roothide 包用的那几个 `MobileAssetServerURL-*`、`MobileAssetAssetAudience`、`kBadgedForSoftwareUpdateKey` 键在 iOS 27 上仍然有效，这套模块基本是接着它往下做的。
 
