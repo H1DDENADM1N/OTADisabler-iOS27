@@ -1,0 +1,19 @@
+Package: com.otadisabler.ios27
+Name: OTADisabler (iOS 27)
+Version: 1.1.0
+Architecture: iphoneos-arm64e
+Maintainer: H1DDENADM1N <https://github.com/H1DDENADM1N>
+Author: H1DDENADM1N <https://github.com/H1DDENADM1N>
+Section: System
+Depends: firmware (>= 27.0), roothide
+Homepage: https://github.com/H1DDENADM1N/OTADisabler-iOS27
+Tag: purpose::extension, role::enduser
+Installed-Size: 164
+Filename: debs/OTADisabler_1.1.0_iphoneos-arm64e.deb
+Size: 17110
+MD5sum: b7f198c59e799a4ee6e9ca4455ad411a
+SHA1: 4ccfce3330afd41c1aa6aec991c5faaa061d0473
+SHA256: d8bfe5d3225e5e11445fe82913d273e135e2996d1b5c8d4523e67bd26130bdc9
+SHA512: 17c14ac4e842b3f40a7e14ca390a40c40c4205b30bb6eb8c08cfefdadc7d6f43ac0ec2f8a14bd1198330121911b60649be8ec589a83f33d231be45bb2dac8c73
+Description: Disable iOS 27 OTA software updates and clear the Settings badge (roothide / Irisin).
+ Points the MobileAsset software-update catalog at the tvOS seed audience (the same mechanism as a tvOS beta profile), clears cached OTA scans and downloaded OTA payloads, and refreshes SoftwareUpdateServices so the "Software Update Available" follow-up and its Settings icon badge disappear. Also removes the unrelated Apple Account "Start Using iCloud" follow-up from CoreFollowUp so the Settings icon shows no badge; a backup of items.db is left next to it. Removing the package restores OTA updates. Built as an iphoneos-arm64e (roothide) package for Irisin; on jailbreaks where ellekit injects into SpringBoard, the bundled runtime guard tweak re-asserts the block state. Project: https://github.com/H1DDENADM1N/OTADisabler-iOS27

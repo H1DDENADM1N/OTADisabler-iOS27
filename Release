@@ -1,0 +1,25 @@
+Origin: OTADisabler
+Label: OTADisabler (iOS 27)
+Suite: stable
+Version: 1.1.0
+Codename: ios
+Architectures: iphoneos-arm64e iphoneos-arm64 iphoneos-arm
+Components: main
+Description: OTADisabler (iOS 27) - OTA update blocker for roothide / Irisin
+Support: https://github.com/H1DDENADM1N/OTADisabler-iOS27/issues
+MD5Sum:
+ 2d730d850380eefeb1cc9ae56ec18a61 1582 Packages
+ df6475b7b34a1bdc3898969a576712ef 914 Packages.gz
+ 1dd5f2c5fe5db6815629a851e04bfd4d 1011 Packages.bz2
+SHA1:
+ cad267ac667a8767c38e07b2ef3c7f79b551681d 1582 Packages
+ 3e592d2ad95b9b154ba04a25322c8d856ec38edd 914 Packages.gz
+ 4d627922ae956fb40dc685067c893718c69070e1 1011 Packages.bz2
+SHA256:
+ 6782815c11307068ea9fd606de951656540424bb7e72c28e5d329219a6472d71 1582 Packages
+ 83df48989355d8f56a0ed8944bf0a0e12d737e8f19c7a263fb9519426d465d41 914 Packages.gz
+ 9f887bd30e9407cd59405b0b53c0fb68679c1e477f748532281b48747e17b0c9 1011 Packages.bz2
+SHA512:
+ cd93e0f32254dfd85e20f48c9a2e5013c2f3283f6332b1de6dde7342b169f3126b1558036643393c85b1e6bc204b8a280665095c97982d7a19e0e6e6d8ff379a 1582 Packages
+ ab21e157cd28e83fb86db258f0798cf88cce7a6bb812ea3d217580304cf907edee3bea7f35e94837d61ee31a56b8ca3347c3cc87eee36a8aaa67d76e190db181 914 Packages.gz
+ dfe06c75de0299c1b40ef5fec5ede64296b70be3ce4260ca095509080060934a7cd0782ad48c249eac996419fc984a8bd6c4a6bdeae357e9f5b78cf6f3121e24 1011 Packages.bz2
