@@ -1,0 +1,14 @@
+#!/bin/sh
+# OTADisabler (iOS 27) - restore OTA updates before removal / upgrade.
+set -e
+
+CTL=""
+for p in /usr/libexec/otadisabler/otadisablerctl \
+         /private/var/containers/Bundle/Application/.jbroot-*/usr/libexec/otadisabler/otadisablerctl; do
+    if [ -x "$p" ]; then CTL="$p"; break; fi
+done
+
+if [ -n "$CTL" ]; then
+    "$CTL" restore >/dev/null 2>&1 || true
+fi
+exit 0

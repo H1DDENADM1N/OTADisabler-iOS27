@@ -1,0 +1,3 @@
+#!/bin/sh
+# OTADisabler (iOS 27) - nothing left to clean up (prerm already restored state).
+exit 0

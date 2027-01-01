@@ -1,0 +1,12 @@
+# build output
+/.build/
+/dist/
+
+# local research / device dumps
+/ref/
+
+# assistant project data
+/.workbuddy/
+
+__pycache__/
+*.pyc
