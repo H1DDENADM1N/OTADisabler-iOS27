@@ -8,7 +8,7 @@
 - 版本：`1.1.0`
 - 架构：`iphoneos-arm64e`（roothide 布局，Irisin 直接装）
 - 成品：`dist/OTADisabler_1.1.0_iphoneos-arm64e.deb`
-- 越狱源：`https://h1ddenadm1n.github.io/OTADisabler-iOS27/`（在 Irisin 里添加这个源就能安装和升级）
+- 越狱源：`https://h1ddenadm1n.github.io/OTADisabler-iOS27/`（独立源），同时收录在综合源 `https://h1ddenadm1n.github.io/Irisin/`（在 Irisin 里添加任意一个源都能安装和升级，不用两个都加）
 - 我在 iDroid（iOS 27.2.1，roothide + Irisin 5.3.2）上装过、卸过、再装过，流程都走通了
 
 ## 为什么没有照搬旧做法
