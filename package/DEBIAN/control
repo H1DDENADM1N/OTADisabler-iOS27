@@ -2,8 +2,8 @@ Package: com.otadisabler.ios27
 Name: OTADisabler (iOS 27)
 Version: 1.0.0
 Architecture: iphoneos-arm64e
-Maintainer: OTADisabler Project <otadisabler@localhost>
-Author: OTADisabler Project <otadisabler@localhost>
+Maintainer: https://github.com/H1DDENADM1N
+Author: https://github.com/H1DDENADM1N
 Section: System
 Depends: firmware (>= 27.0), roothide
 Description: Disable iOS 27 OTA software updates and remove the Software Update badge (roothide / Irisin).
