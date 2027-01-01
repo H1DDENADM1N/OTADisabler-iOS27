@@ -2,16 +2,11 @@ Package: com.otadisabler.ios27
 Name: OTADisabler (iOS 27)
 Version: 1.0.0
 Architecture: iphoneos-arm64e
-Maintainer: https://github.com/H1DDENADM1N
-Author: https://github.com/H1DDENADM1N
+Maintainer: H1DDENADM1N <https://github.com/H1DDENADM1N>
+Author: H1DDENADM1N <https://github.com/H1DDENADM1N>
 Section: System
 Depends: firmware (>= 27.0), roothide
+Homepage: https://github.com/H1DDENADM1N/OTADisabler-iOS27
 Description: Disable iOS 27 OTA software updates and remove the Software Update badge (roothide / Irisin).
- Points the MobileAsset software-update catalog at the tvOS seed audience (the same
- mechanism as a tvOS beta profile), clears cached OTA scans and downloaded OTA payloads,
- and refreshes SoftwareUpdateServices so the "Software Update Available" follow-up and
- its Settings icon badge disappear. Removing the package restores the update.
- .
- Built as an iphoneos-arm64e (roothide) package for Irisin. On jailbreaks where ellekit
- injects into SpringBoard, the bundled runtime guard tweak re-asserts the block state.
+ Points the MobileAsset software-update catalog at the tvOS seed audience (the same mechanism as a tvOS beta profile), clears cached OTA scans and downloaded OTA payloads, and refreshes SoftwareUpdateServices so the "Software Update Available" follow-up and its Settings icon badge disappear. Removing the package restores the update. Built as an iphoneos-arm64e (roothide) package for Irisin; on jailbreaks where ellekit injects into SpringBoard, the bundled runtime guard tweak re-asserts the block state. Project: https://github.com/H1DDENADM1N/OTADisabler-iOS27
 Tag: purpose::extension, role::enduser
