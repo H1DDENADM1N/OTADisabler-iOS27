@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTADisabler (iOS 27) Repo</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0d1117; color: #e6edf3;
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  .badge {
+    display: inline-block; font-size: 12px; letter-spacing: .04em; color: #7ee787;
+    border: 1px solid #2ea04355; background: #2ea04314; border-radius: 999px; padding: 2px 10px;
+  }
+  h1 { font-size: 30px; line-height: 1.25; margin: 14px 0 8px; font-weight: 700; }
+  .sub { color: #8b949e; margin: 0 0 28px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 18px 20px; margin: 0 0 18px; }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #8b949e; margin-bottom: 8px; }
+  .urlrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  code.url {
+    flex: 1 1 320px; display: block; background: #0d1117; border: 1px solid #30363d;
+    border-radius: 8px; padding: 10px 12px; color: #79c0ff; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere; user-select: all;
+  }
+  .btn {
+    display: inline-block; background: #238636; color: #fff; border: 1px solid #2ea043;
+    border-radius: 8px; padding: 9px 14px; font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  .btn:hover { background: #2ea043; text-decoration: none; }
+  .btn.small { padding: 6px 10px; background: #21262d; border-color: #30363d; color: #e6edf3; }
+  .btn.small:hover { background: #30363d; }
+  ol { margin: 0; padding-left: 20px; }
+  ol li { margin: 6px 0; }
+  .pkg { display: flex; justify-content: space-between; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid #30363d; }
+  .pkg:first-child { border-top: 0; padding-top: 0; }
+  .pname { font-weight: 600; }
+  .ver { color: #7ee787; font-weight: 500; font-size: 13px; margin-left: 6px; }
+  .pdesc { color: #8b949e; font-size: 13px; margin-top: 2px; }
+  .foot { color: #6e7681; font-size: 12px; margin-top: 30px; }
+  .toast { color: #7ee787; font-size: 12px; opacity: 0; transition: opacity .2s; margin-left: 8px; }
+  .toast.show { opacity: 1; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">iOS 27 · roothide · Irisin</span>
+  <h1>OTADisabler (iOS 27)</h1>
+  <p class="sub">屏蔽系统更新、清掉设置图标角标的越狱源。当前版本 {{VERSION}}，MIT 开源。</p>
+
+  <div class="card">
+    <div class="label">源地址（Irisin / Sileo / Zebra 添加源用）</div>
+    <div class="urlrow">
+      <code class="url" id="src">https://h1ddenadm1n.github.io/OTADisabler-iOS27/</code>
+      <button class="btn" id="copy">复制</button><span class="toast" id="toast">已复制</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>在 Irisin 里安装</h2>
+    <ol>
+      <li>打开 Irisin，切到 <b>Sources（源）</b> 页，点右上角 <b>+</b>。</li>
+      <li>粘贴上面的源地址并保存，然后刷新源。</li>
+      <li>在源里找到 <b>OTADisabler (iOS 27)</b>，点安装即可。装完会自动跳到「软件更新」页。</li>
+    </ol>
+    <p class="sub" style="margin:12px 0 0;font-size:13px">以后源里发布新版本时，Irisin 的更新页会直接提示升级，不用卸载重装。</p>
+  </div>
+
+  <div class="card">
+    <div class="label">包</div>
+    {{PACKAGES}}
+  </div>
+
+  <p class="foot">
+    源码与问题反馈：<a href="https://github.com/H1DDENADM1N/OTADisabler-iOS27">H1DDENADM1N/OTADisabler-iOS27</a> · MIT License
+  </p>
+</div>
+<script>
+  var btn = document.getElementById('copy');
+  var toast = document.getElementById('toast');
+  btn.addEventListener('click', function () {
+    var text = document.getElementById('src').textContent.trim();
+    function done() { toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('src'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); done(); } catch (e) {}
+    }
+  });
+</script>
+</body>
+</html>

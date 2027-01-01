@@ -2,6 +2,10 @@
 /.build/
 /dist/
 
+# GitHub Pages repo staging + worktree
+/.repo-site/
+/.gh-pages/
+
 # local research / device dumps
 /ref/
 

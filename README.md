@@ -8,6 +8,7 @@
 - 版本：`1.1.0`
 - 架构：`iphoneos-arm64e`（roothide 布局，Irisin 直接装）
 - 成品：`dist/OTADisabler_1.1.0_iphoneos-arm64e.deb`
+- 越狱源：`https://h1ddenadm1n.github.io/OTADisabler-iOS27/`（在 Irisin 里添加这个源就能安装和升级）
 - 我在 iDroid（iOS 27.2.1，roothide + Irisin 5.3.2）上装过、卸过、再装过，流程都走通了
 
 ## 为什么没有照搬旧做法
@@ -70,13 +71,40 @@ bash tools/build.sh
 
 ## 安装和卸载
 
-把 `dist/OTADisabler_1.1.0_iphoneos-arm64e.deb` 丢给 Irisin 装就行，或者在有 root 的 shell 里 `dpkg -i`。Irisin 会执行包里的维护脚本，装完设置会自动跳到软件更新页，iCloud 那条角标也会一起清掉。
+### 通过 Irisin 添加源（推荐，能跟着更新）
+
+1. 打开 Irisin，切到 **Repositories（源）**，点 **Add Repository**，把下面的地址粘进去保存：
+
+   ```
+   https://h1ddenadm1n.github.io/OTADisabler-iOS27/
+   ```
+
+2. 刷新源，在源里点 **OTADisabler (iOS 27)**，进 `All` 找到包，点 **INSTALL**，确认后到队列页点 **Execute**。
+3. 装完会自动跳到软件更新页，iCloud 那条角标也会一起清掉。
+4. 以后这里发了新版本，Irisin 会直接提示升级，在队列里执行一次就行。
+
+这个源是用 GitHub Pages 托管的（`gh-pages` 分支），首页在 <https://h1ddenadm1n.github.io/OTADisabler-iOS27/>，里面也有复制源地址的按钮和直接下载 deb 的链接。
+
+### 手动安装 deb
+
+把 `dist/OTADisabler_1.1.0_iphoneos-arm64e.deb` 丢给 Irisin 装也行，或者在有 root 的 shell 里 `dpkg -i`。Irisin 会执行包里的维护脚本。
 
 ```sh
 /usr/libexec/otadisabler/otadisablerctl status              # 查看状态
 /usr/libexec/otadisabler/otadisablerctl clear-icloud-badge  # 只清 iCloud 那条角标
 dpkg -r com.otadisabler.ios27                                # 卸载并恢复更新
 ```
+
+## 怎么更新越狱源
+
+源是仓库里的 `gh-pages` 分支直接生成的，不需要手动改 `Packages` / `Release`。发新版时改 `package/DEBIAN/control` 里的 `Version`，然后：
+
+```bash
+bash tools/build.sh
+bash tools/publish_repo.sh
+```
+
+`tools/mkrepo.py` 会从 `dist/OTADisabler_<版本>_iphoneos-arm64e.deb` 里读 control，生成 `Packages`、`Packages.gz`、`Packages.bz2`、`Release`（带 MD5/SHA1/SHA256/SHA512 校验）和首页 `index.html`；`tools/publish_repo.sh` 把生成的站点提交并推到 `gh-pages` 分支，GitHub Pages 会自己重新发布。仓库的 Pages 设置是 `gh-pages` 分支根目录，不需要再配别的东西。
 
 ## iDroid 上的实测记录（2027-01-02，iOS 27.2.1）
 
@@ -86,7 +114,9 @@ dpkg -r com.otadisabler.ios27                                # 卸载并恢复�
 
 `dpkg -r` 之后：软件更新页重新扫出 `iOS 27.3.1`，`items.db` 里更新提示回来了，角标也恢复。
 
-1.1.0 的验证：先把旧的 `items.db` 备份还原回去，杀 `followupd` 并 respring，桌面设置角标回到 `1 new item`。然后 `dpkg -i` 升级到 1.1.0，维护脚本跑完 `items.db` 里 items 清空，同目录生成 `items.db.otadisabler.bak`，设置角标变成空；软件更新页显示 `iOS is up to date` / `iOS 27.2.1`。单独执行 `/usr/libexec/otadisabler/otadisablerctl clear-icloud-badge` 也同样能把 `1` 清掉，状态输出 `iCloud follow-up badge : cleared`。设备现在停在「1.1.0 已安装、更新已屏蔽、角标已清空」的状态。
+1.1.0 的验证：先把旧的 `items.db` 备份还原回去，杀 `followupd` 并 respring，桌面设置角标回到 `1 new item`。然后 `dpkg -i` 升级到 1.1.0，维护脚本跑完 `items.db` 里 items 清空，同目录生成 `items.db.otadisabler.bak`，设置角标变成空；软件更新页显示 `iOS is up to date` / `iOS 27.2.1`。单独执行 `/usr/libexec/otadisabler/otadisablerctl clear-icloud-badge` 也同样能把 `1` 清掉，状态输出 `iCloud follow-up badge : cleared`。
+
+越狱源也实测过：在 Irisin 里添加 `https://h1ddenadm1n.github.io/OTADisabler-iOS27/` 后源里出现 `OTADisabler (iOS 27)` 1.1.0；从源里把包 Remove 掉（`prerm` 正常恢复更新），再点 INSTALL → Confirm → 队列里 Execute，Irisin 下载并装回 1.1.0，`postinst` 正常执行，软件更新页回到 `iOS is up to date`，iCloud 角标也一起清掉了。设备现在停在「1.1.0 已安装、更新已屏蔽、角标已清空」的状态。
 
 顺便说一句，旧版 0.5 roothide 包用的那几个 `MobileAssetServerURL-*`、`MobileAssetAssetAudience`、`kBadgedForSoftwareUpdateKey` 键在 iOS 27 上仍然有效，这套模块基本是接着它往下做的。
 
